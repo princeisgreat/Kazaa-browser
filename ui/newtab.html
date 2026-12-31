@@ -29,7 +29,6 @@
       overflow-x: hidden;
     }
 
-    /* Top Bar: Brave-style Live Privacy & Tor Telemetry Stats */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -69,6 +68,28 @@
       margin-top: 2px;
     }
 
+    .right-pills {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .founder-pill {
+      background: rgba(255, 107, 43, 0.14);
+      border: 1px solid rgba(255, 107, 43, 0.35);
+      color: #fed7aa;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .founder-pill:hover {
+      background: rgba(255, 107, 43, 0.25);
+    }
+
     .tor-pill {
       display: flex;
       align-items: center;
@@ -90,7 +111,6 @@
       box-shadow: 0 0 8px #a855f7;
     }
 
-    /* Center Stage: Google-clean Logo, Omnibox Search & Quick Shortcuts */
     .center-stage {
       display: flex;
       flex-direction: column;
@@ -149,7 +169,6 @@
       padding: 6px;
     }
 
-    /* Google-style Circular Shortcut Tiles */
     .shortcuts {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -194,13 +213,18 @@
       color: var(--text-muted);
     }
 
-    /* Footer */
     .bottom-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
+    }
+
+    .bottom-bar a {
+      color: #ff6b2b;
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -221,9 +245,12 @@
       </div>
     </div>
 
-    <div class="tor-pill">
-      <span class="pulse-dot"></span>
-      Tor Network Connected (127.0.0.1:9050)
+    <div class="right-pills">
+      <a class="founder-pill" href="https://team-delta.in" target="_blank">Created by Prince • TEAM DELTA</a>
+      <div class="tor-pill">
+        <span class="pulse-dot"></span>
+        Tor Connected (127.0.0.1:9050)
+      </div>
     </div>
   </div>
 
@@ -249,7 +276,7 @@
       </a>
       <a class="tile" href="https://github.com">
         <div class="tile-icon">GH</div>
-        <span class="tile-title">GitHub</span>
+        <span class="tile-title">Source</span>
       </a>
       <a class="tile" href="https://team-delta.in">
         <div class="tile-icon">Δ</div>
@@ -259,8 +286,8 @@
   </div>
 
   <div class="bottom-bar">
-    <span>Krazaa Browser v1.0 • Powered by Onion Routing</span>
-    <span>Copyright © 2027 Krazaa. All rights reserved.</span>
+    <span>Krazaa Browser v1.0 • Built & Founded by <a href="https://team-delta.in">Prince (TEAM DELTA)</a></span>
+    <span>Copyright © 2027 Prince / Krazaa. All rights reserved.</span>
   </div>
 </body>
 </html>
