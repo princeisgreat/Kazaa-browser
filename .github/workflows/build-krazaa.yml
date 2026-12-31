@@ -1,16 +1,16 @@
-name: Build Krazaa Browser
+name: Build Krazaa Browser (macOS Apple Silicon)
 
 on:
   workflow_dispatch:
-    inputs:
-      target_os:
-        description: 'Target OS to compile (macos-arm64, windows-x64, linux-x64)'
-        required: true
-        default: 'macos-arm64'
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
-  prepare-and-verify:
-    runs-on: ubuntu-latest
+  build-krazaa-dmg:
+    runs-on: macos-latest
     steps:
       - name: Checkout Krazaa Repository
         uses: actions/checkout@v4
@@ -20,8 +20,77 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Krazaa Rebrand & Hardening Verification
+      - name: Generate Krazaa Branding, UI & Hardening Configs
         run: |
           python3 scripts/rebrand.py
-          cat build_meta/BRANDING
-          cat patches/hardening.json
+          python3 scripts/build_macos_app.py
+
+      - name: Fetch Apple Silicon Engine & Tor Daemon
+        run: |
+          brew install --cask ungoogled-chromium
+          brew install tor
+
+      - name: Assemble Krazaa.app Bundle
+        run: |
+          mkdir -p "Krazaa.app/Contents/MacOS"
+          mkdir -p "Krazaa.app/Contents/Resources/tor"
+          mkdir -p "Krazaa.app/Contents/Resources/ui"
+
+          cp -R "/Applications/Chromium.app" "Krazaa.app/Contents/Resources/Engine.app"
+          cp "$(which tor)" "Krazaa.app/Contents/Resources/tor/tor"
+          cp -R ui/* "Krazaa.app/Contents/Resources/ui/"
+          cp build_out/krazaa_policies.json "Krazaa.app/Contents/Resources/"
+          cp build_out/Krazaa "Krazaa.app/Contents/MacOS/Krazaa"
+          chmod +x "Krazaa.app/Contents/MacOS/Krazaa"
+
+          python3 -c '
+          import struct, zlib
+          w, h = 512, 512
+          raw = b"".join(b"\x00" + bytes([255, 95, 109, 255] * w) for _ in range(h))
+          def chunk(tag, data):
+              return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xffffffff)
+          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack("!IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+          open("icon_base.png", "wb").write(png)
+          '
+          mkdir -p Krazaa.iconset
+          sips -z 512 512 icon_base.png --out Krazaa.iconset/icon_512x512.png
+          iconutil -c icns Krazaa.iconset -o "Krazaa.app/Contents/Resources/Krazaa.icns"
+
+          cat << 'PLIST' > "Krazaa.app/Contents/Info.plist"
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleExecutable</key>
+            <string>Krazaa</string>
+            <key>CFBundleIconFile</key>
+            <string>Krazaa</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.krazaa.browser</string>
+            <key>CFBundleName</key>
+            <string>Krazaa</string>
+            <key>CFBundleShortVersionString</key>
+            <string>1.0.0</string>
+            <key>CFBundleVersion</key>
+            <string>1.0.0</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>NSHumanReadableCopyright</key>
+            <string>Copyright © 2027 Krazaa. All rights reserved.</string>
+          </dict>
+          </plist>
+          PLIST
+
+      - name: Create Krazaa-macOS-arm64.dmg Installer
+        run: |
+          mkdir -p dmg_staging
+          cp -R "Krazaa.app" dmg_staging/
+          ln -s /Applications dmg_staging/Applications
+          hdiutil create -volname "Krazaa Browser" -srcfolder dmg_staging -ov -format UDZO Krazaa-macOS-arm64.dmg
+
+      - name: Publish Krazaa DMG to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Krazaa Browser v1.0.${{ github.run_number }} (macOS Apple Silicon)
+          files: Krazaa-macOS-arm64.dmg
