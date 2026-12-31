@@ -10,6 +10,13 @@ policies = {
     "SpellCheckServiceEnabled": False,
     "AutofillAddressEnabled": False,
     "AutofillCreditCardEnabled": False,
+    "BookmarkBarEnabled": True,
+    "ManagedBookmarks": [
+        {"toplevel_name": "Krazaa Official"},
+        {"name": "Developer & Company (Prince • TEAM DELTA)", "url": "file:///Applications/Krazaa.app/Contents/Resources/ui/about.html"},
+        {"name": "TEAM DELTA Official", "url": "https://team-delta.in"},
+        {"name": "Tor Connection Check", "url": "https://torproject.org"}
+    ],
     "DefaultSearchProviderEnabled": True,
     "DefaultSearchProviderName": "Krazaa Private Search",
     "DefaultSearchProviderSearchURL": "https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion{searchTerms}",
@@ -57,4 +64,4 @@ kill $TOR_PID 2>/dev/null
 with open("build_out/Krazaa", "w") as f:
     f.write(launcher)
 
-print("[Krazaa] Build artifacts generated successfully.")
+print("[Krazaa] Build artifacts with Developer & Company menu generated.")

@@ -1,0 +1,7 @@
+--- a/chrome/browser/ui/toolbar/app_menu_model.cc
++++ b/chrome/browser/ui/toolbar/app_menu_model.cc
+@@ -850,6 +850,8 @@ void AppMenuModel::Build() {
+   AddItemWithStringId(IDC_HELP_PAGE_VIA_MENU, IDS_HELP_MENU);
++  AddItem(IDC_KRAAZA_DEVELOPER_COMPANY, u"Developer & Company");
+   AddItemWithStringId(IDC_ABOUT, IDS_ABOUT);
+ }

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer & Company — Krazaa Browser</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #1e1b2e 0%, #0a0b0e 75%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .card {
+      max-width: 620px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(24px);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(255, 85, 0, 0.15);
+      border: 1px solid rgba(255, 85, 0, 0.35);
+      color: #ff8c52;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .info-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+    .info-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .info-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b2b, #ff4500);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">Developer & Company</div>
+    <h1>Krazaa Browser</h1>
+    <p class="subtitle">
+      Created by <strong>Prince, Founder of TEAM DELTA</strong>. Engineered for ultra-fast Apple Silicon performance, built-in Tor onion routing, and zero-telemetry privacy.
+    </p>
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="info-label">Founder & Lead Developer</div>
+        <div class="info-value">Prince</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Parent Company / Studio</div>
+        <div class="info-value">TEAM DELTA</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Release Version</div>
+        <div class="info-value">Krazaa v1.0.0 (ARM64)</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Privacy Architecture</div>
+        <div class="info-value">Tor v3 + WebRTC Shield</div>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://team-delta.in" target="_blank">Visit TEAM DELTA Official</a>
+      <a class="btn btn-secondary" href="https://github.com" target="_blank">Source Repository</a>
+    </div>
+  </div>
+</body>
+</html>
