@@ -1,0 +1,17 @@
+{
+  "browser_name": "Krazaa",
+  "chromium_flags": [
+    "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+    "--disable-background-networking",
+    "--disable-client-side-phishing-detection",
+    "--disable-default-apps",
+    "--disable-domain-reliability",
+    "--enable-features=TorDNS,BraveAdblockDefault"
+  ],
+  "tor_daemon": {
+    "socks_host": "127.0.0.1",
+    "socks_port": 9050,
+    "isolate_socks_auth": true,
+    "block_non_tor_requests_in_tor_window": true
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "app_name": "Kazaa",
-  "app_slug": "kazaa",
-  "bundle_id": "com.kazaa.browser",
+  "app_name": "Krazaa",
+  "app_slug": "krazaa",
+  "bundle_id": "com.krazaa.browser",
   "tor_enabled_by_default": true,
   "shields_default": "aggressive",
-  "user_agent_brand": "Kazaa"
+  "user_agent_brand": "Krazaa"
 }

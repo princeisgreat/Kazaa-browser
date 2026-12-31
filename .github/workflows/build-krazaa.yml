@@ -1,0 +1,27 @@
+name: Build Krazaa Browser
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_os:
+        description: 'Target OS to compile (macos-arm64, windows-x64, linux-x64)'
+        required: true
+        default: 'macos-arm64'
+
+jobs:
+  prepare-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Krazaa Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Krazaa Rebrand & Hardening Verification
+        run: |
+          python3 scripts/rebrand.py
+          cat build_meta/BRANDING
+          cat patches/hardening.json
