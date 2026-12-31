@@ -1,0 +1,7 @@
+
+# Krazaa Apex Next-Gen C++ & WebGPU Flags
+enable_webgpu = true
+enable_ml_internal = true
+enable_rust_json = true
+enable_perfetto = false
+enable_reporting = false
